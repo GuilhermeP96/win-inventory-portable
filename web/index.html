@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GP96 Windows Inventory</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand/gp96-symbol-color.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="container">
+        <header class="hero">
+            <div class="hero-brand">
+                <a class="brand-link" href="https://gp96.com.br" target="_blank" rel="noopener noreferrer"
+                    aria-label="Abrir site gp96.com.br">
+                    <img class="brand-logo" src="assets/brand/gp96-horizontal-color.svg" alt="GP96 logo">
+                </a>
+                <a class="brand-pill" href="https://gp96.com.br" target="_blank"
+                    rel="noopener noreferrer">gp96.com.br</a>
+            </div>
+            <h1>GP96 Windows Inventory</h1>
+            <p>Hardware + Firmware inventory with sale-ready descriptions</p>
+            <p id="meta"></p>
+            <div class="diag-row">
+                <span id="encodingBadge" class="badge badge-neutral">Encoding: unknown</span>
+                <span id="dataBadge" class="badge badge-neutral">Data: unknown</span>
+                <button id="refreshBtn" class="refresh-btn" type="button">Reload latest JSON</button>
+                <button id="themeBtn" class="refresh-btn" type="button" aria-label="Alternar tema">Theme: auto</button>
+            </div>
+        </header>
+
+        <section class="card">
+            <h2>Encoding Diagnostics</h2>
+            <div id="encodingDiag"></div>
+        </section>
+
+        <section class="card">
+            <h2>Advanced Diagnostics</h2>
+            <div id="advancedDiag"></div>
+        </section>
+
+        <section class="card">
+            <h2>Machine</h2>
+            <div id="machine"></div>
+        </section>
+
+        <section class="card">
+            <h2>Firmware</h2>
+            <div id="firmware"></div>
+        </section>
+
+        <section class="card">
+            <h2>Hardware</h2>
+            <div id="hardware"></div>
+        </section>
+
+        <section class="card">
+            <h2>Generated Files</h2>
+            <ul>
+                <li>../output/inventory.latest.json</li>
+                <li>../output/sale_description.pt-BR.txt</li>
+                <li>../output/sale_description.en.txt</li>
+                <li>../output/spec_sheet.md</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="../output/inventory.latest.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+:root {
+    --gp-navy: #1E3A5F;
+    --gp-blue: #2563EB;
+    --gp-cyan: #0EA5E9;
+    --gp-sky: #38BDF8;
+    --paper: #f5f9ff;
+    --paper-2: #e9f2ff;
+    --ink: #0f1a24;
+    --ink-soft: #334155;
+    --accent: #2563EB;
+    --accent2: #1E3A5F;
+    --heading: #1E3A5F;
+    --card: rgba(255, 255, 255, 0.92);
+    --surface-soft: rgba(255, 255, 255, 0.72);
+    --button-bg: rgba(255, 255, 255, 0.82);
+    --button-bg-hover: rgba(56, 189, 248, 0.18);
+    --border-soft: rgba(37, 99, 235, 0.18);
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #0b1220;
+        --paper-2: #0f1a2f;
+        --ink: #e6f0ff;
+        --ink-soft: #b7c8e6;
+        --accent: #38BDF8;
+        --accent2: #7dd3fc;
+        --heading: #a5d8ff;
+        --card: rgba(15, 26, 47, 0.85);
+        --surface-soft: rgba(15, 26, 47, 0.62);
+        --button-bg: rgba(15, 26, 47, 0.78);
+        --button-bg-hover: rgba(56, 189, 248, 0.24);
+        --border-soft: rgba(125, 211, 252, 0.24);
+        --shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+}
+
+body[data-theme="light"] {
+    --paper: #f5f9ff;
+    --paper-2: #e9f2ff;
+    --ink: #0f1a24;
+    --ink-soft: #334155;
+    --accent: #2563EB;
+    --accent2: #1E3A5F;
+    --heading: #1E3A5F;
+    --card: rgba(255, 255, 255, 0.92);
+    --surface-soft: rgba(255, 255, 255, 0.72);
+    --button-bg: rgba(255, 255, 255, 0.82);
+    --button-bg-hover: rgba(56, 189, 248, 0.18);
+    --border-soft: rgba(37, 99, 235, 0.18);
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+body[data-theme="dark"] {
+    --paper: #0b1220;
+    --paper-2: #0f1a2f;
+    --ink: #e6f0ff;
+    --ink-soft: #b7c8e6;
+    --accent: #38BDF8;
+    --accent2: #7dd3fc;
+    --heading: #a5d8ff;
+    --card: rgba(15, 26, 47, 0.85);
+    --surface-soft: rgba(15, 26, 47, 0.62);
+    --button-bg: rgba(15, 26, 47, 0.78);
+    --button-bg-hover: rgba(56, 189, 248, 0.24);
+    --border-soft: rgba(125, 211, 252, 0.24);
+    --shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("assets/fonts/inter/Inter-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("assets/fonts/inter/Inter-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("assets/fonts/inter/Inter-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("assets/fonts/inter/Inter-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", "Tahoma", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.18) 0%, transparent 35%),
+        radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.22) 0%, transparent 35%),
+        linear-gradient(180deg, var(--paper), var(--paper-2));
+}
+
+.container {
+    width: min(980px, 92vw);
+    margin: 2rem auto 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 0.04em;
+    color: var(--heading);
+}
+
+.hero p {
+    margin: 0.3rem 0;
+    color: var(--ink-soft);
+}
+
+.hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.brand-logo {
+    width: min(360px, 82vw);
+    height: auto;
+}
+
+.brand-link {
+    display: inline-flex;
+    text-decoration: none;
+}
+
+.brand-link:focus-visible,
+.brand-pill:focus-visible,
+.refresh-btn:focus-visible {
+    outline: 2px solid var(--gp-cyan);
+    outline-offset: 2px;
+}
+
+.brand-pill {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent2);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.diag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.refresh-btn {
+    border: 1px solid var(--border-soft);
+    background: var(--button-bg);
+    color: var(--accent2);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.refresh-btn:hover {
+    background: var(--button-bg-hover);
+}
+
+.card {
+    background: var(--card);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: var(--heading);
+}
+
+.kv {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0.4rem 0.7rem;
+    margin-bottom: 0.6rem;
+}
+
+.kv strong {
+    color: var(--accent);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--gp-blue);
+    color: white;
+    font-size: 0.8rem;
+}
+
+.badge-ok {
+    background: #1e8e3e;
+}
+
+.badge-warn {
+    background: #ca6702;
+}
+
+.badge-bad {
+    background: #b00020;
+}
+
+.badge-neutral {
+    background: #64748b;
+}
+
+.diag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.6rem;
+}
+
+.diag-item {
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 0.6rem 0.7rem;
+    background: var(--surface-soft);
+}
+
+.diag-item .label {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+}
+
+.diag-item .value {
+    margin-top: 0.15rem;
+    font-weight: 600;
+}
+
+.score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.score-high {
+    background: #1e8e3e;
+}
+
+.score-mid {
+    background: #ca6702;
+}
+
+.score-low {
+    background: #b00020;
+}
+
+@media (max-width: 680px) {
+    .brand-logo {
+        width: min(280px, 86vw);
+    }
+
+    .kv {
+        grid-template-columns: 1fr;
+    }
+}
